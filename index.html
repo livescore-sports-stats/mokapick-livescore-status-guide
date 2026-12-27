@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#071626">
+  <meta name="description" content="라이브스코어 점수 변경과 공식 기록 정정을 구분하는 방법을 배우는 스포츠 데이터 가이드. 농구·배구·축구의 예정·진행·정정·종료 예시를 직접 비교합니다.">
+  <meta name="robots" content="index,follow">
+  <title>라이브스코어 기록 정정·종료 상태 가이드 | MOKAPICK</title>
+  <style>
+    :root{color-scheme:dark;--bg:#071626;--panel:#0d263c;--panel2:#10314a;--line:#23445b;--lime:#d3ff50;--text:#f4f8fc;--muted:#bad0df;--blue:#64c8ff;--amber:#ffd286;--ok:#93eccb;--radius:22px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,"Pretendard","Noto Sans KR",sans-serif;background:radial-gradient(80% 56% at 100% -10%,#1d4d5b77,transparent 70%),var(--bg);color:var(--text);line-height:1.68}
+    a{color:inherit}button{font:inherit}button:focus-visible,a:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+    .wrap{max-width:1120px;margin:auto;padding:0 24px}.nav{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #244052;padding:23px 0;gap:16px}.logo{font-weight:900;letter-spacing:.02em;display:flex;align-items:center;gap:11px}.mark{background:var(--lime);color:#082336;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:950}.nav small{color:var(--muted);font-weight:600;letter-spacing:.12em;text-transform:uppercase}.hero{padding:72px 0 52px}.eyebrow{display:inline-flex;gap:9px;align-items:center;color:var(--lime);font-weight:800;font-size:13px;letter-spacing:.1em}.dot{width:8px;height:8px;background:var(--lime);border-radius:50%;box-shadow:0 0 18px #b8ff45}h1{font-size:clamp(34px,5.4vw,64px);max-width:870px;letter-spacing:-.05em;line-height:1.22;margin:18px 0 21px}h1 span{color:var(--lime)}p{margin:0}.lead{max-width:780px;color:var(--muted);font-size:clamp(16px,2vw,19px)}.notice{margin-top:23px;display:inline-block;border:1px solid #54718d;background:#16314a;border-radius:999px;padding:7px 13px;font-size:12px;color:#e3edf6}.layout{display:grid;grid-template-columns:minmax(0,1.56fr) minmax(280px,.94fr);gap:22px}.panel{border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(155deg,#102d46,#091c31 84%);padding:26px;box-shadow:0 14px 32px #03111d55}.panel h2{font-size:23px;letter-spacing:-.035em;margin:0 0 9px}.sub{font-size:14px;color:var(--muted);margin-bottom:20px}.tabs,.steps{display:flex;flex-wrap:wrap;gap:9px}.tab,.step{border:1px solid #42637a;background:#13344d;color:#eaf3fa;border-radius:12px;padding:10px 15px;cursor:pointer;transition:background .15s,transform .15s}.tab:hover,.step:hover{background:#23506a}.tab[aria-pressed=true]{background:var(--lime);color:#092235;border-color:var(--lime);font-weight:850}.steps{margin:19px 0 18px}.step{flex:1;white-space:nowrap;min-width:88px;font-size:13px;padding:9px}.step[aria-pressed=true]{border-color:var(--blue);background:#1a5268;color:white;font-weight:800}.board{padding:24px;border:1px solid #476079;border-radius:17px;background:linear-gradient(130deg,#173c54,#0a253a);text-align:center}.board-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:18px;color:var(--muted);font-size:12px;font-weight:750}.state{display:inline-flex;gap:6px;align-items:center;padding:5px 10px;border-radius:100px;border:1px solid #768ca4;color:var(--text);font-size:12px;background:#214056}.state.corrected{border-color:#e4b56a;color:#ffe0ad;background:#513f25}.state.final{border-color:#83ceb2;color:#baffdb;background:#174738}.scoregrid{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}.team{font-size:clamp(13px,1.6vw,17px);font-weight:850}.score{font-variant-numeric:tabular-nums;font-size:clamp(37px,5vw,58px);font-weight:950;letter-spacing:-.045em;white-space:nowrap;color:var(--lime)}.midline{margin-top:14px;color:var(--muted);font-size:13px}.insight{border-left:3px solid var(--lime);padding:12px 16px;margin:18px 0 0;background:#15364a;color:#e6f5f7;border-radius:0 10px 10px 0;font-size:14px;min-height:66px}.aside h3{font-size:18px;margin:0 0 14px}.mini{font-size:12px;letter-spacing:.09em;color:var(--blue);font-weight:800;text-transform:uppercase}.event{display:flex;gap:11px;align-items:flex-start;padding:13px 0;border-bottom:1px solid #28455a}.event:last-child{border-bottom:0}.numb{display:grid;place-items:center;flex-shrink:0;width:26px;height:26px;border-radius:50%;background:#23445f;color:#cfe5fa;font-weight:850;font-size:12px}.event strong{display:block;font-size:14px}.event p{font-size:12px;color:var(--muted);line-height:1.6;margin-top:2px}.event.current .numb{background:var(--lime);color:#102436}.event.current strong{color:var(--lime)}.note{border-top:1px solid var(--line);margin-top:18px;padding-top:16px;color:var(--muted);font-size:13px}.section{padding:48px 0 6px}.section h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.035em;margin:0 0 15px}.section>p{color:var(--muted);max-width:770px;margin-bottom:20px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.card{background:#0b2539;border:1px solid var(--line);border-radius:17px;padding:24px}.card b{display:block;color:var(--lime);font-size:14px;margin-bottom:10px}.card h3{font-size:19px;margin:0 0 9px}.card p{font-size:14px;color:var(--muted)}.table-wrap{border:1px solid var(--line);border-radius:14px;overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:530px}th,td{padding:13px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:14px}th{background:#173249;color:#e8f4fd}td{color:#cadfeb}tr:last-child td{border-bottom:none}.cta{margin:42px 0 62px;border:1px solid #43708b;border-radius:var(--radius);background:linear-gradient(120deg,#13334a,#114457);padding:28px;display:flex;align-items:center;justify-content:space-between;gap:20px}.cta h2{margin:0 0 5px;line-height:1.3;font-size:24px}.cta p{font-size:14px;color:#c7dbe8}.go{background:var(--lime);color:#0b2434;padding:15px 20px;border-radius:11px;font-size:14px;font-weight:900;text-decoration:none;white-space:nowrap;box-shadow:0 8px 26px #c8f65520}.go:hover{background:#e6ff91}footer{border-top:1px solid #23445b;padding:26px 0 48px;display:flex;justify-content:space-between;gap:20px;color:#9fbed2;font-size:12px}
+    @media(max-width:800px){.layout{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.hero{padding:54px 0 35px}.cta{flex-direction:column;align-items:stretch}.go{text-align:center}.panel{padding:19px}footer{flex-direction:column}.score{font-size:40px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header class="nav"><div class="logo"><span class="mark" aria-hidden="true">M</span><span>MOKAPICK <small>SPORTS DATA LAB</small></span></div><small>LIVE SCORE · DATA LITERACY</small></header>
+  <main>
+    <section class="hero" aria-labelledby="heading"><div class="eyebrow"><span class="dot"></span>라이브스코어 · 기록 해석 가이드</div><h1 id="heading">점수가 바뀌었다면,<br><span>기록이 틀린 걸까요?</span></h1><p class="lead">라이브스코어는 숫자뿐 아니라 <strong>경기 상태, 기록 정정, 종료 확정</strong>을 함께 읽어야 합니다. 아래 가상 사례에서 농구·배구·축구의 기록이 어떻게 달라질 수 있는지 직접 살펴보세요.</p><div class="notice">학습용 가상 시뮬레이션 · 실제 라이브 경기 데이터가 아닙니다</div></section>
+    <section class="layout" aria-label="종목별 기록 변화 체험">
+      <div class="panel"><h2>종목별 기록 변화 체험</h2><p class="sub">종목을 선택하고 1~4단계 버튼을 누르면 기록 정정과 최종 확정의 차이를 확인할 수 있습니다.</p>
+        <div class="tabs" role="group" aria-label="종목 선택"><button class="tab" data-sport="basketball" aria-pressed="true">🏀 농구</button><button class="tab" data-sport="volleyball" aria-pressed="false">🏐 배구</button><button class="tab" data-sport="football" aria-pressed="false">⚽ 축구</button></div>
+        <div class="steps" role="group" aria-label="경기 단계"><button class="step" data-step="0" aria-pressed="true">1 예정</button><button class="step" data-step="1" aria-pressed="false">2 진행</button><button class="step" data-step="2" aria-pressed="false">3 정정</button><button class="step" data-step="3" aria-pressed="false">4 종료</button></div>
+        <div class="board" aria-live="polite" aria-atomic="true"><div class="board-top"><span id="league">KBL 가상 경기</span><span class="state" id="status">예정</span></div><div class="scoregrid"><span class="team" id="home">A팀</span><span class="score" id="score">0 : 0</span><span class="team" id="away">B팀</span></div><div class="midline" id="detail">팁: 예정 점수는 실제 경기 결과가 아닙니다.</div></div>
+        <div class="insight" id="insight">경기 시작 전에는 시작 시각과 종목을 먼저 확인하세요.</div>
+      </div>
+      <aside class="panel aside"><div class="mini">DATA TIMELINE</div><h3>데이터가 바뀌는 네 단계</h3><div id="events" aria-live="polite"></div><p class="note">핵심 원칙: 기록이 변경되었다는 사실과 최종 결과가 확정되었다는 사실은 다릅니다. 제공처별 수정·확정 정책도 확인해야 합니다.</p></aside>
+    </section>
+    <section class="section" aria-labelledby="principles"><h2 id="principles">왜 최종 점수만 보면 부족할까요?</h2><p>경기 진행 중 숫자가 바뀌는 이유는 추가 득점뿐만이 아닙니다. 정정 가능성을 고려하면 기록의 맥락을 더 정확하게 이해할 수 있습니다.</p><div class="cards"><article class="card"><b>01 / 경기 진행</b><h3>현재 점수는 임시값</h3><p>농구의 쿼터, 배구의 세트, 축구의 전후반처럼 종목마다 진행 단위가 다릅니다. 진행 중 표시와 최종 종료 표시를 구분하세요.</p></article><article class="card"><b>02 / 기록 정정</b><h3>점수가 감소할 수도 있음</h3><p>공식 판정이나 기록 검증에 따라 득점이 취소·수정될 수 있습니다. 이전 데이터의 단순 재전송과 공식 정정을 구분해야 합니다.</p></article><article class="card"><b>03 / 종료 확정</b><h3>종료 이후에도 확인</h3><p>경기 종료 표시와 기록 제공처의 최종 확인 시점을 함께 살펴보세요. 특정 종목은 종료 후 상세 기록 정정이 이어질 수 있습니다.</p></article></div></section>
+    <section class="section" aria-labelledby="check"><h2 id="check">라이브스코어를 볼 때 확인할 항목</h2><p>실시간 경기 결과, 오늘 경기 일정, 스포츠 분석 및 맞대결 정보를 해석할 때 유용한 기본 체크리스트입니다.</p><div class="table-wrap"><table><thead><tr><th>확인 항목</th><th>왜 필요한가요?</th></tr></thead><tbody><tr><td>경기 상태</td><td>예정·진행·휴식·연장·종료를 혼동하지 않기 위해</td></tr><tr><td>갱신 시각</td><td>오래된 점수를 최신 점수로 오해하지 않기 위해</td></tr><tr><td>종목별 단위</td><td>NBA 쿼터 득점과 KOVO 세트 점수를 구분하기 위해</td></tr><tr><td>기록 정정</td><td>VAR 등 공식 판정·기록 수정에 따른 변화를 이해하기 위해</td></tr><tr><td>표본·경기 수</td><td>해외축구 순위와 맞대결 통계의 분모를 함께 확인하기 위해</td></tr></tbody></table></div></section>
+    <section class="cta" aria-labelledby="resource"><div><h2 id="resource">실제 경기 기록을 살펴보세요</h2><p>모카픽에서는 농구·배구·축구 라이브스코어와 오늘 경기 일정, 팀·선수 기록 등을 확인할 수 있습니다. 이 페이지는 모카픽 운영팀이 제작한 독립적인 교육 자료입니다.</p></div><a class="go" href="https://mokapick.com/" target="_blank" rel="noopener noreferrer">모카픽 라이브스코어 확인하기 ↗</a></section>
+  </main>
+  <footer><span>© 2026 MOKAPICK Sports Data Lab · 교육용 가상 데이터</span><span>실제 서비스 API 및 실시간 점수 수집과 연동되지 않습니다.</span></footer>
+</div>
+<script>
+  "use strict";
+  const cases = {
+    basketball: {
+      league: "농구 · 가상 KBL 경기", home: "A팀", away: "B팀", unit: "득점",
+      steps: [
+        { status: "예정", score: "0 : 0", detail: "TIP · 경기 시작 전 / 점수는 예시", insight: "예정 단계에서는 한국시간 시작 시각과 대진을 확인합니다.", log: "경기가 아직 시작되지 않은 상태" },
+        { status: "진행 중", score: "64 : 61", detail: "3쿼터 진행 · 누적 점수", insight: "진행 중인 농구 점수는 쿼터별 득점과 누적 득점으로 나눠 읽어야 합니다.", log: "3쿼터 누적 점수 수신" },
+        { status: "기록 정정", score: "63 : 61", detail: "가상 공식 기록 정정 · A팀 1점 조정", insight: "실제로는 기록 검토 결과 득점이 정정될 수 있습니다. 단순히 점수가 감소했다고 수집 오류라고 단정하지 마세요.", log: "기록 재검토 후 A팀 점수 정정" },
+        { status: "종료", score: "91 : 89", detail: "종료 · 가상 최종 점수", insight: "종료 표시와 공식 기록 확정 여부를 구분해 보고, 최종 쿼터별 기록을 함께 확인하세요.", log: "가상 경기 종료 및 결과 표기" }
+      ]
+    },
+    volleyball: {
+      league: "배구 · 가상 KOVO 경기", home: "A팀", away: "B팀", unit: "세트",
+      steps: [
+        { status: "예정", score: "0 : 0", detail: "경기 전 · 세트 스코어", insight: "배구는 팀의 세트 승수와 현재 세트의 득점을 구분해야 합니다.", log: "시작 전 세트 스코어" },
+        { status: "진행 중", score: "1 : 0", detail: "2세트 진행 · 세트 승수", insight: "한 세트를 먼저 따도 경기 전체의 승리가 확정된 것은 아닙니다.", log: "1세트 결과 반영" },
+        { status: "기록 정정", score: "1 : 0", detail: "2세트 중 득점 기록 정정 · 세트 승수 유지", insight: "현재 세트의 특정 득점이 조정되어도 이미 결정된 세트 승수는 같을 수 있습니다.", log: "2세트 득점 기록 정정(예시)" },
+        { status: "종료", score: "3 : 1", detail: "종료 · 가상 최종 세트 스코어", insight: "최종 3-1이라는 세트 승수와 각 세트 점수의 접전 여부를 함께 읽으세요.", log: "최종 세트 스코어 확정 예시" }
+      ]
+    },
+    football: {
+      league: "축구 · 가상 유럽 리그 경기", home: "홈팀 A", away: "원정팀 B", unit: "득점",
+      steps: [
+        { status: "예정", score: "0 : 0", detail: "경기 시작 전 · 가상 예시", insight: "축구는 시차 때문에 현지 경기 날짜와 한국시간 날짜가 달라질 수 있습니다.", log: "예정 대진 및 시작 시각" },
+        { status: "진행 중", score: "1 : 0", detail: "후반 진행 · 골 인정 전 예시", insight: "진행 중에는 골·퇴장 등 주요 판정의 최종 반영 여부를 확인해야 합니다.", log: "홈팀 득점 화면 반영" },
+        { status: "기록 정정", score: "0 : 0", detail: "가상 VAR 판정 · 골 취소", insight: "VAR 등 공식 판정으로 이미 표시됐던 골이 취소되면 점수가 되돌아갈 수 있습니다.", log: "가상 VAR 판정으로 득점 취소" },
+        { status: "종료", score: "0 : 0", detail: "경기 종료 · 가상 최종 점수", insight: "최종 결과를 확인한 뒤 홈·원정 승무패, 승점과 골득실을 계산해야 합니다.", log: "가상 종료 결과 반영" }
+      ]
+    }
+  };
+  let sport = "basketball";
+  let step = 0;
+  const $ = id => document.getElementById(id);
+  function paint() {
+    const c = cases[sport];
+    const s = c.steps[step];
+    $("league").textContent = c.league;
+    $("home").textContent = c.home;
+    $("away").textContent = c.away;
+    $("score").textContent = s.score;
+    $("detail").textContent = s.detail;
+    $("insight").textContent = s.insight;
+    const state = $("status");
+    state.textContent = s.status;
+    state.className = "state" + (step === 2 ? " corrected" : step === 3 ? " final" : "");
+    document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.sport === sport)));
+    document.querySelectorAll(".step").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.step) === step)));
+    const events = $("events");
+    events.replaceChildren();
+    c.steps.forEach((event, i) => {
+      const wrapper = document.createElement("div");
+      wrapper.className = "event" + (i === step ? " current" : "");
+      const bullet = document.createElement("span");
+      bullet.className = "numb";
+      bullet.textContent = String(i + 1);
+      const text = document.createElement("div");
+      const title = document.createElement("strong");
+      title.textContent = event.status;
+      const desc = document.createElement("p");
+      desc.textContent = event.log;
+      text.append(title, desc);
+      wrapper.append(bullet, text);
+      events.append(wrapper);
+    });
+  }
+  document.querySelectorAll("[data-sport]").forEach(b => b.addEventListener("click", () => {sport=b.dataset.sport;step=0;paint();}));
+  document.querySelectorAll("[data-step]").forEach(b => b.addEventListener("click", () => {step=Number(b.dataset.step);paint();}));
+  paint();
+</script>
+</body>
+</html>
